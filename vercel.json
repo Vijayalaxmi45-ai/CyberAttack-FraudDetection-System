@@ -1,22 +1,16 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "app.py",
-      "use": "@vercel/python"
+  "functions": {
+    "simple_app.py": {
+      "runtime": "python3.10"
     }
-  ],
+  },
   "routes": [
     {
-      "src": "/",
-      "dest": "/index.html"
+      "handle": "filesystem"
     },
     {
-      "src": "/api/(.*)",
-      "dest": "app.py"
+      "src": "/(.*)",
+      "dest": "/simple_app.py"
     }
-  ],
-  "env": {
-    "PYTHON_VERSION": "3.10"
-  }
+  ]
 }

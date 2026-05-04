@@ -1,5 +1,5 @@
 import os
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import pandas as pd
 import numpy as np
@@ -8,6 +8,11 @@ from datetime import datetime
 app = Flask(__name__)
 CORS(app)
 
+@app.route('/')
+def serve_frontend():
+    """Serve the frontend HTML file"""
+    return send_from_directory('.', 'index.html')
+
 @app.route('/api/')
 def home():
     return jsonify({
@@ -15,7 +20,8 @@ def home():
         'status': 'running',
         'version': '1.0.0',
         'endpoints': {
-            '/api/': 'Home',
+            '/': 'Frontend',
+            '/api/': 'API Home',
             '/api/health': 'Health check',
             '/api/predict/fraud': 'Fraud prediction',
             '/api/predict/cyberattack': 'Cyber attack prediction',
